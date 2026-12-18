@@ -1,0 +1,189 @@
+/* Brim design tokens. Theme via class on a root element:
+   .theme-liquid (Liquid Glass, default) | .theme-oled (OLED Black) | .theme-slate ;
+   .theme-glass / .theme-black are legacy aliases ; accent via [data-accent] or --accent override. */
+
+:root {
+  /* Type */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --fs-cap: 11px;
+  --fs-sm: 12px;
+  --fs-body: 13px;
+  --fs-md: 15px;
+  --fs-lg: 20px;
+  --fs-xl: 30px;
+  --fs-2xl: 44px;
+  --fs-hero: 76px;
+
+  /* Spacing */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+
+  /* Radii */
+  --r-pill: 18px;
+  --r-panel: 22px;
+  --r-card: 14px;
+  --r-ctl: 8px;
+  --r-widget: 20px;
+  --r-tile: 18px;
+
+  /* Sizes */
+  --notch-h: 36px;
+  --notch-min-w: 200px;
+  --notch-max-w: 460px;
+  --panel-w: 760px;
+  --panel-max-h: 600px;
+  --card-row: 150px;
+  --card-col: 177px;
+  --card-gap: 10px;
+  --widget-cell: 68px;
+  --widget-gap: 12px;
+  --tile: 76px;
+  --tile-pitch: 92px;
+
+  /* Text (on dark) */
+  --text-1: #F4F6F8;
+  --text-2: rgba(244, 246, 248, 0.64);
+  --text-3: rgba(244, 246, 248, 0.38);
+
+  /* Fills / lines (neutral overlays) */
+  --fill-1: rgba(255, 255, 255, 0.06);
+  --fill-2: rgba(255, 255, 255, 0.12);
+  --fill-hover: rgba(255, 255, 255, 0.09);
+  --fill-press: rgba(255, 255, 255, 0.15);
+  --line-1: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.18);
+
+  /* Notch (always solid) */
+  --notch-bg: #000000;
+  --card-bg: #1B222B;
+  --card-bg-hover: #212A34;
+  --card-bg-raised: #252E39;
+  --tray-bg: rgba(40, 48, 58, 0.78);
+
+  /* Status */
+  --ok: #4ADE80;
+  --warn: #F5B53D;
+  --danger: #F26D6D;
+  --sun: #FFD166;
+  --weekend: #FF7A85;
+  --note: #F7DC6F;
+  --folder: #F9D65C;
+  --doc: #5AA9F0;
+
+  /* Accent (default Saffron) */
+  --accent: #FFB547;
+  --accent-ink: #1A1206;            /* glyph colour on accent fill */
+  --accent-weak: rgba(255, 181, 71, 0.16);
+  --accent-grad: linear-gradient(90deg, rgba(255,181,71,.55), rgba(255,181,71,.9));
+
+  /* Shadows */
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.06);
+  --shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .5, 1);
+  --dur-hover: 120ms;
+  --dur-state: 220ms;
+  --dur-expand: 320ms;
+  --dur-collapse: 260ms;
+  --dur-snap: 260ms;
+
+  /* Settings window */
+  --settings-bg: #16191E;
+  --settings-nav: #1B1F25;
+}
+
+/* Accent presets */
+[data-accent="saffron"] { --accent: #FFB547; --accent-ink: #1A1206; --accent-weak: rgba(255,181,71,.16); --accent-grad: linear-gradient(90deg, rgba(255,181,71,.55), rgba(255,181,71,.9)); }
+[data-accent="coral"]   { --accent: #FF7F5C; --accent-ink: #1E0B05; --accent-weak: rgba(255,127,92,.16); --accent-grad: linear-gradient(90deg, rgba(255,127,92,.55), rgba(255,127,92,.9)); }
+[data-accent="mint"]    { --accent: #5EE6B0; --accent-ink: #04170F; --accent-weak: rgba(94,230,176,.16); --accent-grad: linear-gradient(90deg, rgba(94,230,176,.55), rgba(94,230,176,.9)); }
+[data-accent="sky"]     { --accent: #5CC8FF; --accent-ink: #03131C; --accent-weak: rgba(92,200,255,.16); --accent-grad: linear-gradient(90deg, rgba(92,200,255,.55), rgba(92,200,255,.9)); }
+[data-accent="iris"]    { --accent: #9B8CFF; --accent-ink: #0D0A22; --accent-weak: rgba(155,140,255,.18); --accent-grad: linear-gradient(90deg, rgba(155,140,255,.55), rgba(155,140,255,.9)); }
+[data-accent="rose"]    { --accent: #FF6FA5; --accent-ink: #1F0612; --accent-weak: rgba(255,111,165,.16); --accent-grad: linear-gradient(90deg, rgba(255,111,165,.55), rgba(255,111,165,.9)); }
+
+/* Widget / tile themes */
+.theme-glass {
+  --w-fill: rgba(255, 255, 255, 0.10);
+  --w-fill-strong: rgba(255, 255, 255, 0.16);
+  --w-stroke: rgba(255, 255, 255, 0.24);
+  --w-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --w-backdrop: blur(28px) saturate(1.5);   /* effective only over in-page content */
+  --w-shadow: 0 8px 24px rgba(10, 10, 30, 0.25);
+  --tile-bg: rgba(255, 255, 255, 0.14);
+  --w-inner: rgba(255, 255, 255, 0.08);      /* inner panels, e.g. ring cells */
+}
+
+.theme-black {
+  --w-fill: #0A0A0C;
+  --w-fill-strong: #141418;
+  --w-stroke: rgba(255, 255, 255, 0.08);
+  --w-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --w-backdrop: none;
+  --w-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --tile-bg: #2A2F36;
+  --w-inner: #17181C;
+}
+
+/* ---- Primary themes (DESIGN.md §8). .theme-glass/.theme-black above are legacy aliases. ---- */
+.theme-oled {
+  --w-fill: #000000;
+  --w-fill-strong: #0D0D0F;
+  --w-stroke: rgba(255, 255, 255, 0.07);
+  --w-highlight: inset 0 0 0 0 transparent;
+  --w-backdrop: none;
+  --w-shadow: none;
+  --w-sheen: none;
+  --tile-bg: #0D0D0F;
+  --w-inner: #0D0D0F;
+  --w-text-shadow: none;
+}
+
+.theme-liquid {
+  --w-fill: rgba(255, 255, 255, 0.08);          /* tint over blurred wallpaper layer */
+  --w-fill-strong: rgba(255, 255, 255, 0.14);
+  --w-stroke: rgba(255, 255, 255, 0.30);         /* fallback solid stroke */
+  --w-stroke-grad: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.08) 60%);
+  --w-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  --w-backdrop: blur(40px) saturate(1.6);        /* applied to the wallpaper pseudo-layer */
+  --w-wall-blur: 40px;
+  --w-wall-scale: 1.04;                          /* refraction "lens" edge */
+  --w-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  --w-sheen: radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.14), transparent 55%);
+  --tile-bg: rgba(255, 255, 255, 0.12);
+  --w-inner: rgba(255, 255, 255, 0.10);
+  --w-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --w-fallback-tint: rgba(30, 30, 40, 0.45);     /* wallpaper unreadable */
+}
+
+.theme-slate {
+  --w-fill: #1B222B; --w-fill-strong: #252E39; --w-stroke: rgba(255,255,255,.06);
+  --w-highlight: inset 0 1px 0 rgba(255,255,255,.04); --w-backdrop: none;
+  --w-shadow: 0 8px 24px rgba(0,0,0,.35); --w-sheen: none; --tile-bg: #252E39; --w-inner: #212A34; --w-text-shadow: none;
+}
+
+/* Sliders (DESIGN.md §10) */
+:root {
+  --slider-hit: 28px;
+  --slider-track: 4px;
+  --slider-thumb: 14px;
+  --slider-thumb-drag: 18px;
+  --slider-snap: 0.02;         /* snap to 0/100 within 2% */
+  --slider-overshoot: 6px;     /* dead zone past each end */
+}
+
+/* Base widget shell */
+.brim-widget {
+  background: var(--w-fill);
+  border: 1px solid var(--w-stroke);
+  box-shadow: var(--w-highlight), var(--w-shadow);
+  backdrop-filter: var(--w-backdrop);
+  border-radius: var(--r-widget);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-expand: 120ms; --dur-collapse: 120ms; --dur-snap: 120ms; --ease-spring: linear; }
+}

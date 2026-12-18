@@ -1,0 +1,39 @@
+[package]
+name = "brim"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "brim_lib"
+crate-type = ["lib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+webview2-com = "0.39"
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = { version = "0.40", default-features = false, features = ["system", "disk", "network"] }
+base64 = "0.22"
+png = "0.18"
+windows-core = "0.62"
+windows-collections = "0.3"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+  "Foundation", "Foundation_Collections", "Media_Control", "Storage_Streams", "Devices_Enumeration",
+  "Networking_Connectivity", "Win32_Globalization",
+  "Win32_Foundation", "Win32_Media_Audio", "Win32_Media_Audio_Endpoints", "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_Devices_FunctionDiscovery",
+  "Win32_UI_Shell", "Win32_UI_Shell_PropertiesSystem", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi",
+  "Win32_Graphics_Dwm", "Win32_Graphics_Dxgi", "Win32_System_Threading", "Win32_System_DataExchange",
+  "Win32_System_Memory", "Win32_System_Performance", "Win32_System_Power", "Win32_System_LibraryLoader",
+  "Win32_UI_Input_KeyboardAndMouse", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Registry", "Win32_Storage_Packaging_Appx", "Win32_Storage_EnhancedStorage", "Win32_UI_Shell_Common", "Win32_System_Diagnostics_Debug",
+]
+
+[profile.dev]
+debug = 0
+incremental = true

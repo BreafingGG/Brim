@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brim — mockup</title>
+<style>
+:root{
+  --font-ui:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --font-display:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --text-1:#F4F6F8;--text-2:rgba(244,246,248,.64);--text-3:rgba(244,246,248,.38);
+  --fill-1:rgba(255,255,255,.06);--fill-2:rgba(255,255,255,.12);--fill-hover:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.18);
+  --notch-bg:#000;--card-bg:#1B222B;--card-bg-hover:#212A34;--card-bg-raised:#252E39;--tray-bg:rgba(40,48,58,.78);
+  --ok:#4ADE80;--warn:#F5B53D;--danger:#F26D6D;--sun:#FFD166;--weekend:#FF7A85;--note:#F7DC6F;--folder:#F9D65C;--doc:#5AA9F0;
+  --accent:#FFB547;--accent-ink:#1A1206;--accent-weak:rgba(255,181,71,.16);
+  --shadow-pop:0 12px 32px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);
+  --r-pill:18px;--r-panel:22px;--r-card:14px;--r-widget:20px;--r-tile:18px;
+}
+.theme-glass{--w-fill:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.14),transparent 55%),rgba(255,255,255,.08);--w-stroke:rgba(255,255,255,.34);--w-highlight:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08);--w-shadow:0 8px 24px rgba(10,10,30,.25);--tile-bg:rgba(255,255,255,.14);--w-inner:rgba(255,255,255,.08)}
+.theme-black{--w-fill:#000;--w-stroke:rgba(255,255,255,.07);--w-highlight:inset 0 0 0 0 transparent;--w-shadow:none;--tile-bg:#0D0D0F;--w-inner:#0D0D0F}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-ui);color:var(--text-1);background:#120c1c;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cap{font-size:11px;font-weight:500;color:var(--text-2)}
+.muted{color:var(--text-2)}.faint{color:var(--text-3)}
+.row{display:flex;align-items:center}.gap8{gap:8px}.gap10{gap:10px}.sb{justify-content:space-between}
+
+/* ---------- Wallpaper: Dusk Ridge (original, CSS only) ---------- */
+.desk{position:relative;width:1600px;height:1180px;margin:0 auto;overflow:hidden;
+  background:
+   radial-gradient(ellipse 600px 260px at 30% 62%,rgba(255,236,190,.85),transparent 70%),
+   linear-gradient(180deg,#3b2a63 0%,#7a4a86 22%,#d0738a 42%,#f3a27a 56%,#f7c48e 64%,#e98a5c 72%,#9c4a35 86%,#4a2018 100%)}
+.ridge{position:absolute;left:-5%;width:110%;border-radius:50% 50% 0 0/100% 100% 0 0}
+.r1{bottom:300px;height:160px;background:#d9805f;opacity:.75;transform:skewX(-8deg)}
+.r2{bottom:200px;height:200px;background:#b5583f;left:20%;width:120%;border-radius:60% 40% 0 0/100% 100% 0 0}
+.r3{bottom:80px;height:220px;background:#7d3424;left:-30%;width:110%}
+.r4{bottom:-40px;height:200px;background:#3e1812;left:10%;width:120%}
+.label{position:absolute;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+/* ---------- Notch ---------- */
+.notch{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--notch-bg)}
+.notch::before,.notch::after{content:"";position:absolute;top:0;width:10px;height:10px;
+  background:radial-gradient(circle at 0 100%,transparent 9.5px,var(--notch-bg) 10px)}
+.notch::before{left:-10px;background:radial-gradient(circle at 0 100%,transparent 9.5px,var(--notch-bg) 10px)}
+.notch::after{right:-10px;background:radial-gradient(circle at 100% 100%,transparent 9.5px,var(--notch-bg) 10px)}
+.panel{width:760px;padding:12px;border-radius:0 0 var(--r-panel) var(--r-panel)}
+.hdr{height:40px;margin-bottom:8px}
+.tab{width:34px;height:34px;border-radius:17px;display:grid;place-items:center;color:var(--text-2)}
+.tab svg.i{width:18px;height:18px}
+.tab.on{width:auto;padding:0 12px;gap:6px;display:flex;background:var(--fill-2);color:var(--text-1);font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,177px);grid-auto-rows:150px;gap:10px;position:relative}
+.card{background:var(--card-bg);border-radius:var(--r-card);padding:14px;position:relative;display:flex;flex-direction:column}
+.w2{grid-column:span 2}
+.ch{display:flex;align-items:center;gap:8px;height:18px;margin-bottom:10px}
+.ch .meta{margin-left:auto;font-size:12px;color:var(--text-1);font-weight:600}
+.btn{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--text-1)}
+.btn svg.i{width:18px;height:18px}
+.track{height:4px;border-radius:2px;background:var(--fill-2);position:relative;flex:1}
+.track>i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--text-1)}
+.thumb{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.art{width:56px;height:56px;border-radius:10px;flex:none;
+  background:radial-gradient(circle at 50% 50%,#fff3b0 0 9px,transparent 10px),repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.18) 0 1px,transparent 1px 5px),linear-gradient(140deg,#ff9a5c,#d6457a 60%,#6a3fb5)}
+.tg{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--fill-2);color:var(--text-1)}
+.tg.on{background:var(--accent);color:var(--accent-ink)}
+.tg svg.i{width:18px;height:18px}
+.dev{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;row-gap:6px;font-size:13px}
+.dev>div{display:flex;align-items:center;gap:8px;height:24px}
+.dev .st{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px}
+.bat{width:20px;height:10px;border:1.5px solid var(--text-1);border-radius:3px;position:relative;padding:1px}
+.bat::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:var(--text-1);border-radius:0 1px 1px 0}
+.bat i{display:block;height:100%;background:var(--text-1);border-radius:1px}
+.seg{display:flex;gap:2px;height:6px;margin-bottom:10px}.seg i{border-radius:3px}
+.nrow{display:grid;grid-template-columns:12px 1fr 50px 64px;font-size:13px;height:22px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%}
+.wx{display:flex;gap:6px}
+.wd{flex:1;text-align:center;font-size:12px;display:flex;flex-direction:column;gap:3px;align-items:center}
+.big{font-family:var(--font-display);font-size:30px;font-weight:600;line-height:1}
+.spark{height:30px;flex:1}
+.meter{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;font-size:12px}
+.meter .track{height:4px;margin-top:6px}
+
+/* Output picker sheet */
+.sheet{position:absolute;left:386px;top:214px;width:364px;background:var(--card-bg-raised);border-radius:14px;box-shadow:var(--shadow-pop);padding:10px;z-index:5}
+.sheet .sh{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 8px}
+.orow{height:44px;border-radius:10px;padding:0 10px;display:flex;align-items:center;gap:10px}
+.orow.cur{background:var(--fill-1)}
+.orow.hov{background:var(--fill-hover)}
+.orow .n{font-size:13px;line-height:1.2}.orow .s{font-size:11px;color:var(--text-3)}
+.radio{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--text-3)}
+.radio.on{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 4px,transparent 4.5px)}
+.spin{margin-left:auto;width:14px;height:14px;border-radius:50%;border:2px solid var(--fill-2);border-top-color:var(--accent)}
+.link{font-size:12px;color:var(--accent);display:flex;align-items:center;gap:4px}
+
+/* Add-items tray */
+.tray{position:absolute;left:50%;transform:translateX(-50%);width:760px;height:96px;border-radius:20px;background:var(--tray-bg);border:1px solid rgba(255,255,255,.1);display:flex;gap:8px;padding:10px;align-items:center}
+.tt{width:84px;height:76px;border-radius:14px;background:var(--fill-1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600}
+.tt svg.i{width:20px;height:20px}
+
+/* Collapsed pills */
+.pill{height:36px;border-radius:0 0 18px 18px;background:#000;display:inline-flex;align-items:center;gap:10px;padding:0 14px;font-size:13px;font-weight:600;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pill svg.i{width:20px;height:20px}
+.pill .r{margin-left:auto;font-weight:400;color:var(--text-2)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}.eq i{width:3px;border-radius:1.5px;background:var(--accent)}
+.pills{position:absolute;left:40px;top:690px;display:grid;grid-template-columns:repeat(3,auto);gap:22px 22px;justify-content:start}
+
+/* Widgets */
+.wg{position:absolute;border-radius:var(--r-widget);background:var(--w-fill);border:1px solid var(--w-stroke);box-shadow:var(--w-highlight),var(--w-shadow);backdrop-filter:blur(28px) saturate(1.5);padding:14px;color:var(--text-1)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);font-size:11px;text-align:center;row-gap:4px}
+.cal b{font-weight:600;color:var(--text-2)}
+.cal .we{color:var(--weekend)}
+.cal .td{background:var(--accent);color:var(--accent-ink);border-radius:50%;font-weight:700;width:18px;height:18px;line-height:18px;margin:0 auto}
+.ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700}
+.mix{height:30px;border-radius:9px;background:var(--w-inner);position:relative;overflow:hidden;display:flex;align-items:center;padding:0 10px;font-size:13px;gap:8px;margin-bottom:6px}
+.mix>i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(255,181,71,.25),rgba(255,181,71,.6))}
+.mix>*{position:relative}
+.bdg{font-size:10px;font-weight:700;width:22px;height:18px;border-radius:5px;background:var(--fill-2);display:grid;place-items:center}
+.ltile{position:absolute;width:68px;height:68px;border-radius:16px;background:var(--tile-bg);border:1px solid var(--w-stroke);display:grid;place-items:center}
+.ltile svg.i{width:28px;height:28px}
+.legend{position:absolute;right:40px;top:690px;width:360px;font-size:12px;line-height:1.6;color:rgba(255,255,255,.85);background:rgba(0,0,0,.35);border-radius:14px;padding:14px 16px}
+</style>
+</head>
+<body>
+
+<!-- Icon set: original line icons, 24-unit grid -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="tray" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h4.5l1 2h5l1-2H20"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9.5 5V3.8h5V5"/><path d="M9 11h6M9 15h4"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="gauge" viewBox="0 0 24 24"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 13l4-4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 5 3 3H7l3-3z"/><path d="M12 12v8"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M7 6v12"/><path d="M18 6l-8 6 8 6z" fill="currentColor"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M17 6v12"/><path d="M6 6l8 6-8 6z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"/></symbol>
+  <symbol id="headph" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><circle cx="12" cy="14.5" r="3"/><circle cx="12" cy="7.5" r="1"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></symbol>
+  <symbol id="bt" viewBox="0 0 24 24"><path d="M7 7.5l10 9-5 4.5V3l5 4.5-10 9"/></symbol>
+  <symbol id="vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+  <symbol id="outlist" viewBox="0 0 24 24"><path d="M3 10h2.5L9 7v10l-3.5-3H3z"/><path d="M13 8h8M13 12h8M13 16h5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M18 14v5H5V6h5"/></symbol>
+  <symbol id="mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 7v3"/></symbol>
+  <symbol id="kbd" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7.5 14h9"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M15 4.5l4.5 4.5L9 19.5H4.5V15z"/><path d="M13 6.5l4.5 4.5"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.8a7.5 7.5 0 0 1 11 0M9.5 16a3.2 3.2 0 0 1 5 0"/><circle cx="12" cy="19" r=".6" fill="currentColor"/></symbol>
+  <symbol id="plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></symbol>
+  <symbol id="net" viewBox="0 0 24 24"><path d="M5 20v-5M10 20v-9M15 20v-6M20 20V8"/><path d="M17 5l3-2 1 3.5"/></symbol>
+  <symbol id="rain" viewBox="0 0 24 24"><path d="M7 15.5a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8a3.8 3.8 0 0 1 .5 7.5z"/><path d="M9 18.5l-1 2M13 18.5l-1 2M17 18.5l-1 2"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 10.5a3.8 3.8 0 0 1 .5 7.5z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="gpu" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="11" rx="2"/><circle cx="9" cy="11.5" r="2.5"/><path d="M14.5 10h4M14.5 13h4M5 17v2.5"/></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="buds" viewBox="0 0 24 24"><circle cx="7.5" cy="7" r="3.5"/><path d="M7.5 10.5V20"/><circle cx="16.5" cy="7" r="3.5"/><path d="M16.5 10.5V20"/></symbol>
+  <symbol id="blank" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" stroke-dasharray="3 2.5"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="batt" viewBox="0 0 24 24"><rect x="3" y="7.5" width="16" height="9" rx="2"/><path d="M21 10.5v3"/><path d="M6 10.5h7v3H6z" fill="currentColor"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></symbol>
+  <symbol id="mem" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="9" rx="1.5"/><path d="M7 10v3M11 10v3M15 10v3M6 16v3M18 16v3"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="brush" viewBox="0 0 24 24"><path d="M19.5 4.5L11 13M8.5 13.5c-2 0-3.5 1.5-3.5 3.5 0 1.3-.7 2.2-1.5 2.5 3.5 1 7.5-.5 7.5-4z"/></symbol>
+  <symbol id="game" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4l-.8 4.2a2 2 0 0 1-3.5.8L15 15H9l-1.7 2a2 2 0 0 1-3.5-.8L3 12a4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></symbol>
+ </defs>
+</svg>
+
+<div class="desk">
+  <div class="ridge r1"></div><div class="ridge r2"></div><div class="ridge r3"></div><div class="ridge r4"></div>
+
+  <!-- ===== Expanded notch panel ===== -->
+  <div class="notch panel">
+    <div class="hdr row sb">
+      <div class="row gap8">
+        <div class="tab on"><svg class="i"><use href="#clock"/></svg>Now</div>
+        <div class="tab"><svg class="i"><use href="#tray"/></svg></div>
+        <div class="tab"><svg class="i"><use href="#clip"/></svg></div>
+        <div class="tab"><svg class="i"><use href="#search"/></svg></div>
+        <div class="tab"><svg class="i"><use href="#gauge"/></svg></div>
+      </div>
+      <div class="row gap8">
+        <div class="tab"><svg class="i"><use href="#pin"/></svg></div>
+        <div class="tab"><svg class="i"><use href="#gear"/></svg></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Media -->
+      <div class="card w2">
+        <div class="row gap10">
+          <div class="art"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;font-weight:600">Low Tide Radio</div>
+            <div class="muted" style="font-size:13px">The Orchard Lamps</div>
+            <div class="faint" style="font-size:11px;margin-top:2px">Media Player</div>
+          </div>
+          <div class="btn"><svg class="i"><use href="#prev"/></svg></div>
+          <div class="btn"><svg class="i"><use href="#pause"/></svg></div>
+          <div class="btn"><svg class="i"><use href="#next"/></svg></div>
+        </div>
+        <div class="row gap10" style="margin-top:auto;font-size:12px">
+          <span class="muted">1:58</span>
+          <div class="track"><i style="width:58%"></i></div>
+          <span class="muted">3:24</span>
+        </div>
+      </div>
+
+      <!-- Sound + output picker trigger -->
+      <div class="card w2">
+        <div class="ch"><svg class="i muted"><use href="#headph"/></svg><span class="cap" style="color:var(--text-1);font-size:13px">Studio Headphones</span><span class="meta">72%</span></div>
+        <div class="track" style="flex:none;margin:8px 0 0"><i style="width:72%"></i><span class="thumb" style="left:72%"></span></div>
+        <div class="row gap8" style="margin-top:auto">
+          <div class="tg on" title="Microphone on"><svg class="i"><use href="#mic"/></svg></div>
+          <div class="tg on" title="Output on"><svg class="i"><use href="#headph"/></svg></div>
+          <div class="tg" style="margin-left:auto;width:auto;padding:0 8px;gap:2px;display:flex;align-items:center;outline:2px solid var(--accent);outline-offset:1px" title="Output device">
+            <svg class="i"><use href="#outlist"/></svg><svg class="i" style="width:14px;height:14px"><use href="#chev"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected devices -->
+      <div class="card w2">
+        <div class="ch"><svg class="i muted"><use href="#headph"/></svg><span class="cap">Connected devices</span><span class="meta" style="font-weight:400;color:var(--text-2)">6 items</span></div>
+        <div class="dev">
+          <div><svg class="i"><use href="#mouse"/></svg>Mouse<span class="st"><span class="bat"><i style="width:85%"></i></span>85%</span></div>
+          <div><svg class="i"><use href="#buds"/></svg>Earbuds<span class="st"><span class="bat"><i style="width:18%;background:var(--warn)"></i></span><span style="color:var(--warn)">18%</span></span></div>
+          <div><svg class="i"><use href="#kbd"/></svg>Wireless keyboard<span class="st"><svg class="i"><use href="#wifi"/></svg></span></div>
+          <div><svg class="i"><use href="#kbd"/></svg>Keyboard<span class="st"><svg class="i"><use href="#plug"/></svg></span></div>
+          <div><svg class="i"><use href="#pen"/></svg>Pen tablet<span class="st"><svg class="i"><use href="#plug"/></svg></span></div>
+          <div><svg class="i"><use href="#mouse"/></svg>Travel mouse<span class="st"><svg class="i"><use href="#moon"/></svg></span></div>
+        </div>
+      </div>
+
+      <!-- Network -->
+      <div class="card w2">
+        <div class="ch"><svg class="i muted"><use href="#net"/></svg><span class="cap">Network usage</span><span class="meta" style="font-weight:400;color:var(--text-2)">Last hour</span></div>
+        <div class="seg"><i style="flex:54;background:var(--text-1)"></i><i style="flex:30;background:var(--text-2)"></i><i style="flex:16;background:var(--text-3)"></i></div>
+        <div class="nrow"><span class="dot" style="background:var(--text-1)"></span>Browser<span class="muted">54%</span><span style="text-align:right">2.1 GB</span></div>
+        <div class="nrow"><span class="dot" style="background:var(--text-2)"></span>Game launcher<span class="muted">30%</span><span style="text-align:right">1.2 GB</span></div>
+        <div class="nrow"><span class="dot" style="background:var(--text-3)"></span>19 others<span class="muted">16%</span><span style="text-align:right">640 MB</span></div>
+      </div>
+
+      <!-- Weather -->
+      <div class="card w2" style="flex-direction:row;gap:12px">
+        <div style="width:96px">
+          <div class="row gap8"><svg class="i" style="width:22px;height:22px"><use href="#rain"/></svg><span class="big">7°</span></div>
+          <div style="font-size:13px;margin-top:8px">Light rain</div>
+          <div class="muted" style="font-size:12px">4° / 9°</div>
+        </div>
+        <div class="wx" style="flex:1">
+          <div class="wd"><span class="cap">Mon</span><svg class="i"><use href="#cloud"/></svg>11°<span class="muted">3°</span></div>
+          <div class="wd"><span class="cap">Tue</span><svg class="i"><use href="#sun"/></svg>12°<span class="muted">1°</span></div>
+          <div class="wd"><span class="cap">Wed</span><svg class="i"><use href="#sun"/></svg>13°<span class="muted">4°</span></div>
+          <div class="wd"><span class="cap">Thu</span><svg class="i"><use href="#rain"/></svg>10°<span class="muted">6°</span></div>
+          <div class="wd"><span class="cap">Fri</span><svg class="i"><use href="#cloud"/></svg>9°<span class="muted">5°</span></div>
+          <div class="wd"><span class="cap">Sat</span><svg class="i"><use href="#cloud"/></svg>11°<span class="muted">6°</span></div>
+        </div>
+      </div>
+
+      <!-- GPU -->
+      <div class="card">
+        <div class="ch"><svg class="i muted"><use href="#gpu"/></svg><span class="cap">GPU</span></div>
+        <div class="row gap8"><span class="big">4</span><span class="muted" style="font-size:12px;align-self:flex-end">%</span>
+          <svg class="spark" viewBox="0 0 80 30" preserveAspectRatio="none"><polyline fill="none" stroke="#F4F6F8" stroke-width="1.5" points="0,27 10,27 20,26 30,27 40,24 50,26 60,27 70,25 80,26"/></svg></div>
+        <div style="font-size:12px;margin-top:auto"><span class="muted">VRAM</span> 22%</div>
+        <div style="font-size:12px"><span class="muted">Temperature</span> 44°</div>
+      </div>
+
+      <!-- CPU (temp unavailable example) -->
+      <div class="card">
+        <div class="ch"><svg class="i muted"><use href="#cpu"/></svg><span class="cap">CPU</span></div>
+        <div class="row gap8"><span class="big">16</span><span class="muted" style="font-size:12px;align-self:flex-end">%</span>
+          <svg class="spark" viewBox="0 0 80 30" preserveAspectRatio="none"><polyline fill="none" stroke="#F4F6F8" stroke-width="1.5" points="0,22 10,20 20,23 30,18 40,21 50,16 60,20 70,19 80,21"/></svg></div>
+        <div style="font-size:12px;margin-top:auto"><span class="muted">Clock speed</span> 4.6 GHz</div>
+        <div style="font-size:12px" title="Sensor not exposed"><span class="muted">Temperature</span> — <span class="faint" style="font-size:11px">Unavailable</span></div>
+      </div>
+    </div>
+
+    <!-- Output picker sheet (open, hovering a row) -->
+    <div class="sheet">
+      <div class="sh"><span class="cap">Output</span><span class="link">Sound settings<svg class="i" style="width:12px;height:12px"><use href="#ext"/></svg></span></div>
+      <div class="orow cur"><svg class="i"><use href="#headph"/></svg><div><div class="n">Studio Headphones</div><div class="s">USB audio</div></div><span class="radio on"></span></div>
+      <div class="orow hov"><svg class="i"><use href="#speaker"/></svg><div><div class="n">Desk Speakers</div><div class="s">Realtek · Line out</div></div><span class="radio"></span></div>
+      <div class="orow"><svg class="i"><use href="#bt"/></svg><div><div class="n">Earbuds</div><div class="s">Bluetooth</div></div><span class="spin" title="Switching"></span></div>
+      <div class="orow"><svg class="i"><use href="#monitor"/></svg><div><div class="n">Monitor audio</div><div class="s">HDMI · Display 2</div></div><span class="radio"></span></div>
+    </div>
+  </div>
+
+  <!-- Add-items tray (shown in edit mode), placed under panel -->
+  <div class="tray" style="top:550px">
+    <div class="tt"><svg class="i"><use href="#blank"/></svg>Blank</div>
+    <div class="tt"><svg class="i"><use href="#spark"/></svg>AI tasks</div>
+    <div class="tt"><svg class="i"><use href="#cal"/></svg>Next event</div>
+    <div class="tt"><svg class="i"><use href="#down"/></svg>Downloads</div>
+    <div class="tt"><svg class="i"><use href="#batt"/></svg>Battery</div>
+    <div class="tt"><svg class="i"><use href="#globe"/></svg>Network</div>
+    <div class="tt"><svg class="i"><use href="#mem"/></svg>Memory</div>
+    <div class="tt"><svg class="i"><use href="#outlist"/></svg>Outputs</div>
+    <svg class="i" style="position:absolute;right:12px;top:10px;color:var(--text-2)"><use href="#x"/></svg>
+  </div>
+
+  <!-- ===== Collapsed pill states ===== -->
+  <div class="label" style="left:40px;top:664px">Collapsed activities</div>
+  <div class="pills">
+    <div class="pill" style="width:300px"><span class="art" style="width:22px;height:22px;border-radius:6px"></span>Low Tide Radio<span class="eq" style="margin-left:auto"><i style="height:6px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:14px"></i></span></div>
+    <div class="pill" style="width:300px"><svg class="i"><use href="#vol"/></svg><div class="track" style="flex:none;width:120px"><i style="width:42%"></i></div><span class="r">42%</span></div>
+    <div class="pill" style="width:320px"><svg class="i"><use href="#headph"/></svg>Studio Headphones<span class="r">Now playing here</span></div>
+    <div class="pill" style="width:300px;overflow:hidden"><svg class="i"><use href="#down"/></svg>photos-2026.zip<span class="r">45%</span><i style="position:absolute;left:14px;bottom:3px;height:2px;width:120px;background:var(--accent);border-radius:1px"></i></div>
+    <div class="pill" style="width:300px;height:56px;border-radius:0 0 22px 22px"><svg class="i" style="color:var(--ok)"><use href="#check"/></svg><div><div>photos-2026.zip</div><div class="muted" style="font-weight:400;font-size:12px">Downloaded</div></div></div>
+    <div class="pill" style="width:300px"><svg class="i"><use href="#buds"/></svg>Earbuds<span class="r">Connected</span></div>
+    <div class="pill" style="width:300px"><svg class="i"><use href="#cal"/></svg>Design review<span class="r">in 3 min</span></div>
+    <div class="pill" style="width:220px"><svg class="i"><use href="#tray"/></svg>3 items<span class="r">Stashed</span></div>
+    <div class="pill" style="width:220px"><svg class="i"><use href="#sun"/></svg>18°<span class="r" style="color:var(--text-1);font-weight:600">14:48</span></div>
+  </div>
+
+  <!-- ===== Widgets (glass, left column) ===== -->
+  <div class="label" style="left:40px;top:930px">Widgets — Liquid Glass</div>
+  <div class="theme-glass">
+    <div class="wg" style="left:40px;top:956px;width:148px;height:148px;padding:0;overflow:hidden;background:linear-gradient(180deg,#6fb6ff 0%,#cfe6ff 55%,#fff6e0 100%)">
+      <span style="position:absolute;right:26px;bottom:30px;width:16px;height:16px;border-radius:50%;background:var(--sun);box-shadow:0 0 18px var(--sun)"></span>
+      <span style="position:absolute;left:12px;bottom:10px;font-size:11px;font-weight:600;color:#2a3a55">Sky · Day</span>
+    </div>
+    <div class="wg" style="left:200px;top:956px;width:148px;height:148px;display:grid;place-items:center">
+      <div style="width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 40%,#f1efe8,#bdb9ad 70%);box-shadow:inset -26px 0 0 0 rgba(10,12,30,.82)"></div>
+      <span class="cap" style="position:absolute;bottom:10px">Waning gibbous</span>
+    </div>
+    <div class="wg" style="left:360px;top:956px;width:308px;height:148px">
+      <div class="row sb" style="margin-bottom:6px"><span style="font-size:13px;font-weight:600">December 2026</span></div>
+      <div class="cal">
+        <b class="we">S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b class="we">S</b>
+        <span class="we">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span><div class="td">18</div></span><span class="we">19</span>
+        <span class="we">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span class="we">26</span>
+        <span class="we">27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="faint">1</span><span class="faint we">2</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Widgets (solid black) ===== -->
+  <div class="label" style="left:700px;top:930px">Widgets — OLED Black</div>
+  <div class="theme-black">
+    <div class="wg" style="left:700px;top:956px;width:308px;height:148px">
+      <div class="row gap8" style="margin-bottom:10px"><svg class="i muted"><use href="#headph"/></svg><span style="font-size:13px;font-weight:600">Studio Headphones</span><svg class="i muted" style="width:14px;height:14px"><use href="#chev"/></svg></div>
+      <div class="mix"><i style="width:62%"></i><svg class="i"><use href="#vol"/></svg>All<span style="margin-left:auto;font-weight:600">62%</span></div>
+      <div class="mix"><i style="width:80%"></i><span class="bdg">Mu</span>Music<span style="margin-left:auto;font-weight:600">80%</span></div>
+      <div class="mix"><i style="width:0"></i><span class="bdg">Br</span>Browser<span class="muted" style="margin-left:auto">Mute</span></div>
+    </div>
+    <div class="wg" style="left:1020px;top:956px;width:308px;height:148px">
+      <div class="cap" style="font-size:13px;margin-bottom:8px;color:var(--text-1)">System</div>
+      <div class="row" style="justify-content:space-around">
+        <div style="text-align:center"><div class="ring" style="background:radial-gradient(closest-side,var(--w-fill) 82%,transparent 84%),conic-gradient(var(--accent) 37%,var(--fill-2) 0)">37%</div><div class="cap" style="margin-top:4px">CPU</div></div>
+        <div style="text-align:center"><div class="ring" style="background:radial-gradient(closest-side,var(--w-fill) 82%,transparent 84%),conic-gradient(var(--accent) 62%,var(--fill-2) 0)">62%</div><div class="cap" style="margin-top:4px">RAM</div></div>
+        <div style="text-align:center"><div class="ring" style="background:radial-gradient(closest-side,var(--w-fill) 82%,transparent 84%),conic-gradient(var(--accent) 48%,var(--fill-2) 0)">48%</div><div class="cap" style="margin-top:4px">Disk</div></div>
+      </div>
+    </div>
+    <div class="ltile" style="left:1340px;top:956px"><svg class="i"><use href="#brush"/></svg></div>
+    <div class="ltile" style="left:1420px;top:956px"><svg class="i"><use href="#game"/></svg></div>
+    <div class="ltile" style="left:1340px;top:1036px"><svg class="i"><use href="#code"/></svg></div>
+    <div class="ltile" style="left:1420px;top:1036px"><svg class="i" style="color:var(--folder)"><use href="#folder"/></svg></div>
+  </div>
+
+  <div class="legend">
+    <b>Brim mockup.</b> Expanded "Now" panel with the <b>output picker</b> open over the Sound card: current device (accent dot), hovered row, and a row mid-switch (spinner). The CPU card shows the <i>Unavailable</i> treatment. Edit-mode "Add items" tray sits under the panel. All names and art are placeholders; wallpaper and icons are original CSS/SVG.
+  </div>
+</div>
+
+<!-- ===== Section 2: first-run wizard, themes, sliders ===== -->
+<style>
+.sec2{width:1600px;margin:0 auto;padding:40px;background:#0f1116;display:grid;grid-template-columns:880px 1fr;gap:40px}
+.wiz{width:880px;height:600px;background:#16191E;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+.wiz .top{height:52px;display:flex;align-items:center;padding:0 24px;gap:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sd{width:8px;height:8px;border-radius:50%;background:var(--fill-2)}.sd.on{background:var(--accent);width:22px;border-radius:4px}.sd.done{background:rgba(255,181,71,.5)}
+.wiz .body{flex:1;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.wiz .foot{height:64px;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 24px;border-top:1px solid rgba(255,255,255,.06)}
+.pbtn{height:34px;padding:0 18px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:13px;display:grid;place-items:center}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gi{height:118px;border-radius:14px;background:#1B222B;position:relative;padding:10px;font-size:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.gi.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.gi .ck{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.gi .ck svg.i{width:14px;height:14px;stroke-width:2.4}
+.mchip{position:absolute;left:8px;top:8px;font-size:10px;font-weight:700;height:18px;padding:0 6px;border-radius:9px;background:var(--fill-2);display:grid;place-items:center}
+.gi .pv{flex:1;border-radius:8px;margin-bottom:6px;background:rgba(255,255,255,.05)}
+.mon{border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:14px}
+.tgl{width:40px;height:20px;border-radius:10px;background:var(--fill-2);position:relative}.tgl::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.tgl.on{background:var(--accent)}.tgl.on::after{left:23px;background:var(--accent-ink)}
+.thm{height:220px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(180deg,#3b2a63,#d0738a 50%,#f7c48e 70%,#7d3424)}
+.thm .w{position:absolute;left:24px;top:24px;width:200px;height:110px;border-radius:20px;padding:14px}
+.oled .w{background:#000;border:1px solid rgba(255,255,255,.07)}
+.liq .w{background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.22),transparent 55%),rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 30px rgba(0,0,0,.22);backdrop-filter:blur(30px) saturate(1.6);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.thm .nm{position:absolute;left:16px;bottom:12px;font-weight:600;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.thm.sel{outline:2px solid var(--accent);outline-offset:2px}
+.sl{position:relative;height:28px;display:flex;align-items:center;cursor:grab}
+.sl .tr{height:4px;flex:1;border-radius:2px;background:var(--fill-2);position:relative}
+.sl .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--text-1)}
+.sl .th{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.sl.drag .th{width:18px;height:18px;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.hitbox{position:absolute;inset:0 -6px;border:1px dashed rgba(255,181,71,.6);border-radius:6px}
+</style>
+<div class="sec2">
+ <div>
+  <div class="label" style="position:static;margin-bottom:10px">First-run setup — step 4 of 7 (Widgets)</div>
+  <div class="wiz">
+   <div class="top"><span class="sd done"></span><span class="sd done"></span><span class="sd done"></span><span class="sd on"></span><span class="sd"></span><span class="sd"></span><span class="sd"></span><span style="margin-left:auto;font-size:13px" class="muted">Skip setup</span></div>
+   <div class="body">
+    <div><div style="font-size:20px;font-weight:600">Pick your widgets</div><div class="muted" style="font-size:13px;margin-top:4px">We picked a starter set. Click to add or remove; the chip sets which screen it goes on.</div></div>
+    <div class="row sb" style="font-size:12px"><span class="muted">8 selected</span><span style="color:var(--accent)">Reset to recommended</span></div>
+    <div class="gal">
+     <div class="gi sel"><span class="mchip">1</span><span class="ck"><svg class="i"><use href="#check"/></svg></span><div class="pv" style="display:grid;place-items:center;font:600 26px var(--font-display)">18:42</div>Digital clock</div>
+     <div class="gi sel"><span class="mchip">1</span><span class="ck"><svg class="i"><use href="#check"/></svg></span><div class="pv"></div>Calendar</div>
+     <div class="gi sel"><span class="mchip">1+2</span><span class="ck"><svg class="i"><use href="#check"/></svg></span><div class="pv" style="display:grid;place-items:center"><svg class="i" style="width:28px;height:28px"><use href="#sun"/></svg></div>Weather</div>
+     <div class="gi sel"><span class="mchip">1</span><span class="ck"><svg class="i"><use href="#check"/></svg></span><div class="pv art" style="width:auto;height:auto"></div>Music card</div>
+     <div class="gi sel"><span class="mchip">2</span><span class="ck"><svg class="i"><use href="#check"/></svg></span><div class="pv"></div>System rings</div>
+     <div class="gi sel"><span class="mchip">1</span><span class="ck"><svg class="i"><use href="#check"/></svg></span><div class="pv" style="background:linear-gradient(180deg,var(--note) 0 14px,rgba(255,255,255,.05) 14px)"></div>Sticky note</div>
+     <div class="gi"><div class="pv"></div><span class="muted">Habits</span></div>
+     <div class="gi"><div class="pv"></div><span class="muted">Volume mixer</span></div>
+    </div>
+   </div>
+   <div class="foot"><span class="muted" style="font-size:13px">Back</span><span class="pbtn">Next</span></div>
+  </div>
+
+  <div class="label" style="position:static;margin:28px 0 10px">Step 3 — Screens (notch / widgets per monitor)</div>
+  <div class="wiz" style="height:auto">
+   <div class="body" style="flex-direction:row;gap:28px;align-items:center">
+    <div style="position:relative;width:260px;height:170px">
+     <div class="mon" style="position:absolute;left:0;top:0;width:64px;height:114px;background:var(--fill-2)">2</div>
+     <div class="mon" style="position:absolute;left:72px;top:28px;width:114px;height:64px;background:var(--accent);color:var(--accent-ink)">1</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+     <div style="font-size:15px;font-weight:600;margin-bottom:8px">Monitor 1 · 2560 × 1440 · Primary</div>
+     <div class="row sb" style="background:#1B222B;border-radius:8px;height:52px;padding:0 14px;font-size:13px">Notch on this screen<span class="tgl on"></span></div>
+     <div class="row sb" style="background:#1B222B;border-radius:8px;height:52px;padding:0 14px;font-size:13px">Widgets on this screen<span class="tgl on"></span></div>
+     <div class="row sb" style="background:#1B222B;border-radius:8px;height:52px;padding:0 14px;font-size:13px">Theme<span class="muted">Use global (Liquid Glass) ▾</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div>
+  <div class="label" style="position:static;margin-bottom:10px">Step 2 — Look (live over your wallpaper)</div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <div class="thm oled"><div class="w"><div style="font:600 34px var(--font-display)">18:42</div><div class="muted" style="font-size:12px">Friday, Dec 18</div></div><span class="nm">OLED Black · true #000</span></div>
+   <div class="thm liq sel"><div class="w"><div style="font:600 34px var(--font-display)">18:42</div><div style="font-size:12px;opacity:.85">Friday, Dec 18</div></div><span class="nm">Liquid Glass · blurred wallpaper + rim light</span></div>
+  </div>
+
+  <div class="label" style="position:static;margin:28px 0 10px">Sliders — press &amp; drag</div>
+  <div style="background:#1B222B;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;font-size:12px">
+   <div><div class="muted">Idle (28px hit area shown dashed, extends 6px past ends)</div>
+    <div class="sl"><span class="hitbox"></span><div class="tr"><i style="width:64%"></i><span class="th" style="left:64%"></span></div><span style="width:44px;text-align:right">64%</span></div></div>
+   <div><div class="muted">Dragging past the right end: pinned at 100%</div>
+    <div class="sl drag"><div class="tr"><i style="width:100%"></i><span class="th" style="left:100%"></span></div><span style="width:44px;text-align:right;font-weight:700">100%</span></div></div>
+   <div><div class="muted">Mixer row: whole row drags</div>
+    <div class="mix" style="background:rgba(255,255,255,.06);cursor:grabbing"><i style="width:35%"></i><span class="bdg">Br</span>Browser<span style="margin-left:auto;font-weight:600">35%</span></div></div>
+  </div>
+ </div>
+</div>
+</body>
+</html>
