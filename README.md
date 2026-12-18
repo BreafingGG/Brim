@@ -13,3 +13,8 @@ npm run tauri build
 ```
 
 The tray icons and the Windows network menu in the dock rely on the classic taskbar (StartAllBack).
+## Before you run it
+
+Tested on one Windows 11 PC only. It hides desktop icons and can hide the taskbar while running, and switches audio devices through an undocumented Windows interface. The only internet requests are weather lookups to Open-Meteo (the city you choose).
+
+MIT licensed.
