@@ -1,4 +1,5 @@
 mod audio;
+mod autostart;
 mod desktop;
 mod media;
 mod net;
@@ -348,6 +349,13 @@ fn misc_thread(app: AppHandle) {
     loop {
         std::thread::sleep(Duration::from_millis(500));
         tick += 1;
+        // every 5 s; on by default, but not before setup on a fresh install
+        if tick % 10 == 1 {
+            let store = app.state::<store::Store>();
+            if !(store.get("setup").is_null() && store.get("desk0").is_null()) {
+                autostart::sync(setting(&app, "settings", "startWithWindows").as_bool().unwrap_or(true));
+            }
+        }
         let game_mode = setting(&app, "settings", "gameMode").as_bool().unwrap_or(true);
         let paused = PAUSED.load(Ordering::Relaxed);
         let full = win::maintain(&app, game_mode, paused);
@@ -529,7 +537,9 @@ pub fn run() {
             std::thread::spawn(move || system::run(h));
             let h = handle.clone();
             std::thread::spawn(move || hotkey_thread(h));
-            tray(&handle)?;
+            if let Err(e) = tray(&handle) {
+                eprintln!("[tray] {e}");
+            }
             let h = handle.clone();
             std::thread::spawn(move || net::run(h));
             // first run: nothing saved yet
@@ -538,8 +548,12 @@ pub fn run() {
                 open_wizard(&handle)?;
             }
             for m in win::monitors(&handle) {
-                win::create(&handle, win::Kind::Desk, &m)?;
-                win::create(&handle, win::Kind::Notch, &m)?;
+                // a failure here is retried by win::maintain
+                for kind in [win::Kind::Desk, win::Kind::Notch] {
+                    if let Err(e) = win::create(&handle, kind, &m) {
+                        eprintln!("[win] {e}");
+                    }
+                }
             }
             std::thread::spawn(move || misc_thread(handle));
             Ok(())

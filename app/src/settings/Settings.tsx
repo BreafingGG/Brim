@@ -25,7 +25,7 @@ function General() {
       <Row label="Game mode" hint="Hide the notch, widgets and dock over full-screen apps and poll less"><Toggle on={s.gameMode} onChange={(gameMode) => set({ gameMode })} /></Row>
       <Row label="Run setup again" hint="Theme, screens, widgets and cards. Nothing changes until Finish."><button className="chip" onClick={() => void backend.call("wizard", {})}>Run setup</button></Row>
       <Row label="12-hour clock"><Toggle on={s.hour12} onChange={(hour12) => set({ hour12 })} /></Row>
-      <Row label="Start with Windows" hint="Not set up: Brim does not change startup settings">—</Row>
+      <Row label="Start with Windows" hint="Opens Brim when you sign in. If you disable it in Task Manager, it stays disabled."><Toggle on={s.startWithWindows} onChange={(startWithWindows) => set({ startWithWindows })} /></Row>
       <Row label="Quit Brim" hint="Also available from the tray icon"><button className="chip" onClick={() => void backend.call("quit", {})}>Quit</button></Row>
     </>
   );

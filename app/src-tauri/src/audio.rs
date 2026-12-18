@@ -349,9 +349,15 @@ pub fn run(app: AppHandle, rx: Receiver<Cmd>) {
     unsafe {
         let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
     }
-    let Ok(en) = enumerator() else {
-        publish(&app, "audio", &State::default());
-        return;
+    // at login the audio service can still be starting
+    let en = loop {
+        match enumerator() {
+            Ok(en) => break en,
+            Err(_) => {
+                publish(&app, "audio", &State::default());
+                std::thread::sleep(Duration::from_secs(3));
+            }
+        }
     };
     // Reading everything costs ~40 ms (devices, names, sessions), so it happens
     // only when the cheap checks see a change, and every few seconds besides.

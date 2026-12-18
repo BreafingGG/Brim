@@ -89,6 +89,7 @@ export interface Settings {
   tileLabels: boolean;
   /** Brim shows the Desktop's icons and hides Explorer's own while it runs. */
   desktopIcons: boolean;
+  startWithWindows: boolean;
   iconsNoticeSeen?: boolean;
   dockSearch: boolean;
   city: { name: string; lat: number; lon: number } | null;
@@ -99,7 +100,7 @@ export interface Settings {
 
 export const defaults: Settings = {
   theme: "liquid", accent: "saffron", customAccent: "#ffb547", openOnHover: true, hideWhenIdle: false,
-  hour12: false, quickSwitch: false, gameMode: true, hotkey: "O", hotkeyPair: ["", ""], tileLabels: true, desktopIcons: true, dockSearch: false,
+  hour12: false, quickSwitch: false, gameMode: true, hotkey: "O", hotkeyPair: ["", ""], tileLabels: true, desktopIcons: true, startWithWindows: true, dockSearch: false,
   city: null, fahrenheit: false, off: [],
 };
 

@@ -21,6 +21,7 @@ interface Choices {
   screens: { notch: boolean; widgets: boolean }[];
   picks: Picks;
   icons: boolean;
+  autostart: boolean;
   cards: string[];
   city: { name: string; lat: number; lon: number } | null;
 }
@@ -30,7 +31,7 @@ async function read<T>(key: string): Promise<T | null> {
 }
 
 /** What is on the desktop now, or the recommended set on a first run. */
-async function current(mons: Monitor[], theme: Theme, accent: string, city: Choices["city"], icons: boolean) {
+async function current(mons: Monitor[], theme: Theme, accent: string, city: Choices["city"], icons: boolean, autostart: boolean) {
   const screens = (await read<Screens>("screens")) ?? {};
   const desks = await Promise.all(mons.map((m) => read<DeskData>(`desk${m.index}`)));
   // widgets added by hand count as set up too, so Finish never drops them
@@ -46,7 +47,7 @@ async function current(mons: Monitor[], theme: Theme, accent: string, city: Choi
     }));
   }
   const cards = (done && (await read<string[]>("cards"))) || RECOMMENDED_CARDS;
-  return { choices: { theme, accent, screens: chosen, picks, cards, city, icons }, rerun: done };
+  return { choices: { theme, accent, screens: chosen, picks, cards, city, icons, autostart }, rerun: done };
 }
 
 async function apply(mons: Monitor[], c: Choices, rerun: boolean) {
@@ -59,7 +60,7 @@ async function apply(mons: Monitor[], c: Choices, rerun: boolean) {
   const old = await Promise.all(mons.map(async (m) => (await read<DeskData>(`desk${m.index}`)) ?? { widgets: [], tiles: [] }));
   const grids = mons.map((m) => gridSize(m.work_w / m.scale, m.work_h / m.scale));
   const desks = layout(c.picks, old, grids, apps, uid);
-  await set("settings", { ...(await read<object>("settings")), theme: c.theme, accent: c.accent, city: c.city, desktopIcons: c.icons, iconsNoticeSeen: true });
+  await set("settings", { ...(await read<object>("settings")), theme: c.theme, accent: c.accent, city: c.city, desktopIcons: c.icons, startWithWindows: c.autostart, iconsNoticeSeen: true });
   await set("screens", screens);
   for (let i = 0; i < desks.length; i++) await set(`desk${mons[i].index}`, desks[i]);
   await set("cards", c.cards);
@@ -79,7 +80,7 @@ export function Wizard() {
 
   useEffect(() => {
     if (!ready || !mons.length || c) return;
-    void current(mons, settings.theme, settings.accent, settings.city, settings.desktopIcons).then((r) => {
+    void current(mons, settings.theme, settings.accent, settings.city, settings.desktopIcons, settings.startWithWindows).then((r) => {
       setC(r.choices);
       setRerun(r.rerun);
     });
@@ -236,6 +237,7 @@ export function Wizard() {
           <div className="srow"><div className="grow">Widgets</div><span>{countPicked(c.picks)}</span></div>
           <div className="srow"><div className="grow">Notch cards</div><span>{c.cards.length}</span></div>
           <div className="srow"><div className="grow">Weather</div><span>{c.city?.name ?? "Not set"}</span></div>
+          <div className="srow"><div className="grow">Start with Windows</div><Toggle on={c.autostart} onChange={(autostart) => patch({ autostart })} /></div>
         </>}
       </main>
       <footer>

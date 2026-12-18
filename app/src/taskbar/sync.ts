@@ -11,7 +11,18 @@ export type BarStore = Record<string, BarCfg>;
 
 export function useMonitors() {
   const [mons, set] = useState<Monitor[]>([]);
-  useEffect(() => void backend.call("monitors", {}).then(set), []);
+  // asked again now and then: at login a screen can turn up late
+  useEffect(() => {
+    let last = "";
+    const load = () => void backend.call("monitors", {}).then((m) => {
+      const now = JSON.stringify(m);
+      if (now !== last) set(m);
+      last = now;
+    });
+    load();
+    const t = setInterval(load, 10_000);
+    return () => clearInterval(t);
+  }, []);
   return mons;
 }
 
@@ -37,6 +48,7 @@ export function useTaskbarSync(enabled: boolean) {
     const cfg = mons.map((m) => ({ ...BAR_DEFAULT, ...bars[monKey(m)], m }));
     void backend.call("taskbar", { monitors: cfg.map((c) => ({ x: c.m.x, y: c.m.y, hide: c.hide, style: c.style })) })
       .then((ok) => ok === failed && setFailed(!ok));
-    void backend.call("docks", { monitors: cfg.filter((c) => c.dock !== "off").map((c) => c.m.index) });
+    void backend.call("docks", { monitors: cfg.filter((c) => c.dock !== "off").map((c) => c.m.index) })
+      .catch(() => setTimeout(() => setNonce((n) => n + 1), 5000));
   }, [enabled, ready, mons, nonce, JSON.stringify(bars)]);
 }
