@@ -8,7 +8,7 @@ A desktop organizer for Windows 11: a notch panel, desktop widgets, app folders 
 
 The installer is not code-signed, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**, only if you trust this download. Brim starts with Windows; you can turn that off in Settings.
 
-SHA256: `57CF98F8D1E2ABB33F2E72756CCC0982FAAF090826DCAD373A053D59A14715B0`
+SHA256: `2961B7BE923BDA08C91D2C076CD9585E2886ED16737927F62744B8D436E9AD2D`
 
 ## Screenshots
 

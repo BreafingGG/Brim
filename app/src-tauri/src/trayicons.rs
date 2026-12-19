@@ -71,8 +71,8 @@ fn u64_at(b: &[u8], at: usize) -> u64 {
     u64::from_le_bytes(b[at..at + 8].try_into().unwrap())
 }
 
-/// The buttons of one toolbar that are shown in it.
-fn buttons(bar: HWND, out: &mut Vec<Entry>) {
+/// The buttons of one toolbar; the ones marked hidden only when asked for.
+fn buttons(bar: HWND, hidden: bool, out: &mut Vec<Entry>) {
     unsafe {
         let mut pid = 0;
         GetWindowThreadProcessId(bar, Some(&mut pid));
@@ -88,7 +88,7 @@ fn buttons(bar: HWND, out: &mut Vec<Entry>) {
             for i in 0..send(TB_BUTTONCOUNT, 0, 0).unwrap_or(0).min(200) {
                 // TBBUTTON: state at 8, dwData at 16
                 let mut button = [0u8; 32];
-                if send(TB_GETBUTTON, i, remote as isize).unwrap_or(0) == 0 || !read(process, remote as usize, &mut button) || button[8] & TBSTATE_HIDDEN != 0 {
+                if send(TB_GETBUTTON, i, remote as isize).unwrap_or(0) == 0 || !read(process, remote as usize, &mut button) || (!hidden && button[8] & TBSTATE_HIDDEN != 0) {
                     continue;
                 }
                 // hwnd, uID, message, (reserved), version, hIcon ... tooltip at 568
@@ -122,7 +122,11 @@ fn entries() -> Option<Vec<Entry>> {
     let mut all = Vec::new();
     // overflow first: that is what the button stands for
     for bar in bars.into_iter().rev() {
-        buttons(bar, &mut all);
+        // Explorer makes the overflow window only once someone opens it, which
+        // with the taskbar hidden can be never after a restart. Until then the
+        // overflow icons are just the hidden buttons of the taskbar's toolbar.
+        let no_overflow = all.is_empty();
+        buttons(bar, no_overflow, &mut all);
     }
     let mut seen = HashSet::new();
     // explorer drops the icons of dead apps only when the pointer passes them
